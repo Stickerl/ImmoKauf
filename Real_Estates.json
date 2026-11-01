@@ -238,6 +238,178 @@
       "cashflow": {
         "tax_rate": 42
       }
+    },
+    {
+      "real_estate": {
+        "name": "Hochzoll Nord",
+        "address": "Friedbergerstraße 139",
+        "price": 229000,
+        "living_space": 50,
+        "cold_rent": 665,
+        "warm_rent": 915,
+        "parking": 1,
+        "parking_price": 15000,
+        "notes": "two contracts one for the flat and one for parking (65€)"
+      },
+      "credit": {
+        "initial_volume": 129000,
+        "interest": 4.3,
+        "redemption": 3.0
+      },
+      "reserves": {
+        "per_square_meter": 10,
+        "percent_of_rent": 4
+      },
+      "running_costs": {
+        "cottage_deduction_allocatable": 250,
+        "cottage_deduction_none_allocatable": 50,
+        "property_tax": 7,
+        "weg_reserve": 83,
+        "notes": ""
+      },
+      "acquisition_costs": {
+        "agent": 3.75,
+        "notary": 1.5,
+        "land_registry": 0.5,
+        "property_transfer_tax": 3.5
+      },
+      "deprecations": {
+        "afa_rate": 2.5,
+        "afa_percent": 75,
+        "time_frame": 40
+      },
+      "cashflow": {
+        "tax_rate": 42
+      }
+    },
+    {
+      "real_estate": {
+        "name": "Hochzoll Nord - Lower Price",
+        "address": "Friedbergerstraße 139",
+        "price": 183200,
+        "living_space": 50,
+        "cold_rent": 665,
+        "warm_rent": 915,
+        "parking": 1,
+        "parking_price": 15000,
+        "notes": "two contracts one for the flat and one for parking (65€)"
+      },
+      "credit": {
+        "initial_volume": 83200,
+        "interest": 4.3,
+        "redemption": 3.0
+      },
+      "reserves": {
+        "per_square_meter": 10,
+        "percent_of_rent": 4
+      },
+      "running_costs": {
+        "cottage_deduction_allocatable": 250,
+        "cottage_deduction_none_allocatable": 50,
+        "property_tax": 7,
+        "weg_reserve": 83,
+        "notes": ""
+      },
+      "acquisition_costs": {
+        "agent": 3.75,
+        "notary": 1.5,
+        "land_registry": 0.5,
+        "property_transfer_tax": 3.5
+      },
+      "deprecations": {
+        "afa_rate": 2.5,
+        "afa_percent": 75,
+        "time_frame": 40
+      },
+      "cashflow": {
+        "tax_rate": 42
+      }
+    },
+    {
+      "real_estate": {
+        "name": "Friedberg Immo-Love",
+        "address": "Bozenerstraße 80",
+        "price": 279000,
+        "living_space": 54,
+        "cold_rent": 755,
+        "warm_rent": 1005,
+        "parking": 1,
+        "parking_price": 0,
+        "notes": "rent estimated 12.79€ per qm (691) + parking (65€)"
+      },
+      "credit": {
+        "initial_volume": 179000,
+        "interest": 4.3,
+        "redemption": 3.0
+      },
+      "reserves": {
+        "per_square_meter": 10,
+        "percent_of_rent": 4
+      },
+      "running_costs": {
+        "cottage_deduction_allocatable": 167,
+        "cottage_deduction_none_allocatable": 206,
+        "property_tax": 7,
+        "weg_reserve": 53,
+        "notes": ""
+      },
+      "acquisition_costs": {
+        "agent": 3.75,
+        "notary": 1.5,
+        "land_registry": 0.5,
+        "property_transfer_tax": 3.5
+      },
+      "deprecations": {
+        "afa_rate": 2.5,
+        "afa_percent": 75,
+        "time_frame": 40
+      },
+      "cashflow": {
+        "tax_rate": 42
+      }
+    },
+    {
+      "real_estate": {
+        "name": "Friedberg Immo-Love - Lower Price",
+        "address": "Bozenerstraße 80",
+        "price": 223200,
+        "living_space": 54,
+        "cold_rent": 755,
+        "warm_rent": 1005,
+        "parking": 1,
+        "parking_price": 0,
+        "notes": "rent estimated 12.79€ per qm (691) + parking (65€)"
+      },
+      "credit": {
+        "initial_volume": 123200,
+        "interest": 4.3,
+        "redemption": 3.0
+      },
+      "reserves": {
+        "per_square_meter": 10,
+        "percent_of_rent": 4
+      },
+      "running_costs": {
+        "cottage_deduction_allocatable": 167,
+        "cottage_deduction_none_allocatable": 206,
+        "property_tax": 7,
+        "weg_reserve": 53,
+        "notes": ""
+      },
+      "acquisition_costs": {
+        "agent": 3.75,
+        "notary": 1.5,
+        "land_registry": 0.5,
+        "property_transfer_tax": 3.5
+      },
+      "deprecations": {
+        "afa_rate": 2.5,
+        "afa_percent": 75,
+        "time_frame": 40
+      },
+      "cashflow": {
+        "tax_rate": 42
+      }
     }
   ]
 }
