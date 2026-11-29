@@ -1,30 +1,54 @@
 {
-  "timeframe":50,
-  "observation_timeframe":40,
-  "assumptions": {
-    "scenarios": {
-      "worst": {
-        "cost_rate": 6.9,
-        "rent_increase": 4.0,
-        "expected_rate": 3.0
+  "timeframe": 50,
+  "observation_timeframe": 40,
+  "defaults": {
+    "assumptions": {
+      "scenarios": {
+        "worst": {
+          "cost_rate": 6.9,
+          "rent_increase": 4.0,
+          "expected_rate": 3.0
+        },
+        "expected": {
+          "cost_rate": 2.2,
+          "rent_increase": 2.2,
+          "expected_rate": 5.0
+        },
+        "best": {
+          "cost_rate": 2.0,
+          "rent_increase": 3.0,
+          "expected_rate": 6.5
+        }
       },
-      "expected": {
-        "cost_rate": 2.2,
-        "rent_increase": 2.2,
-        "expected_rate": 5.0
-      },
-      "best": {
-        "cost_rate": 2.0,
-        "rent_increase": 3.0,
-        "expected_rate": 6.5
+      "unscheduled_redemption": {
+        "period": 10,
+        "amount": 0
       }
     },
-    "unscheduled_redemption":{
-      "period": 10,
-      "amount": 0
+    "credit": {
+      "equity_rate": 30,
+      "interest": 4.3,
+      "redemption": 3.0
+    },
+    "reserves": {
+      "per_square_meter": 10,
+      "percent_of_rent": 4
+    },
+    "acquisition_costs": {
+      "agent": 3.75,
+      "notary": 1.5,
+      "land_registry": 0.5,
+      "property_transfer_tax": 3.5
+    },
+    "deprecations": {
+      "afa_rate": 2.5,
+      "afa_percent": 75,
+      "time_frame": 40
+    },
+    "cashflow": {
+      "tax_rate": 42
     }
   },
-
   "investments": [
     {
       "real_estate": {
@@ -36,11 +60,6 @@
         "warm_rent": 738,
         "parking": 0,
         "notes": "Price reduction 5% (started by 188k€)"
-      },
-      "credit": {
-        "initial_volume": 94000,
-        "interest": 4.3,
-        "redemption": 3.0
       },
       "reserves": {
         "per_square_meter": 10,
@@ -58,14 +77,6 @@
         "notary": 1.5,
         "land_registry": 0.5,
         "property_transfer_tax": 3.5
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -101,14 +112,6 @@
         "notary": 1.5,
         "land_registry": 0.5,
         "property_transfer_tax": 3.5
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -121,11 +124,6 @@
         "warm_rent": 940.32,
         "parking": 0,
         "notes": "warm rent, reserves, estimated"
-      },
-      "credit": {
-        "initial_volume": 135000,
-        "interest": 4.3,
-        "redemption": 3.0
       },
       "reserves": {
         "per_square_meter": 10,
@@ -143,14 +141,6 @@
         "notary": 1.5,
         "land_registry": 0.5,
         "property_transfer_tax": 3.5
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -165,35 +155,12 @@
         "parking_price": 15000,
         "notes": "cold rent estimated by AI mean rent value of 12€"
       },
-      "credit": {
-        "initial_volume": 194000,
-        "interest": 4.3,
-        "redemption": 3.0
-      },
-      "reserves": {
-        "per_square_meter": 10,
-        "percent_of_rent": 4
-      },
       "running_costs": {
         "cottage_deduction_allocatable": 210,
         "cottage_deduction_none_allocatable": 30,
         "property_tax": 7,
         "weg_reserve": 60,
         "notes": "overall 240 cottage deduction, both values estimated. WEG currently does not exist but we Simulate it"
-      },
-      "acquisition_costs": {
-        "agent": 3.75,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -208,35 +175,12 @@
         "parking_price": 15000,
         "notes": "two contracts one for the flat and one for parking (65€)"
       },
-      "credit": {
-        "initial_volume": 129000,
-        "interest": 4.3,
-        "redemption": 3.0
-      },
-      "reserves": {
-        "per_square_meter": 10,
-        "percent_of_rent": 4
-      },
       "running_costs": {
         "cottage_deduction_allocatable": 250,
         "cottage_deduction_none_allocatable": 50,
         "property_tax": 7,
         "weg_reserve": 83,
         "notes": ""
-      },
-      "acquisition_costs": {
-        "agent": 3.75,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -251,35 +195,12 @@
         "parking_price": 15000,
         "notes": "two contracts one for the flat and one for parking (65€)"
       },
-      "credit": {
-        "initial_volume": 83200,
-        "interest": 4.3,
-        "redemption": 3.0
-      },
-      "reserves": {
-        "per_square_meter": 10,
-        "percent_of_rent": 4
-      },
       "running_costs": {
         "cottage_deduction_allocatable": 250,
         "cottage_deduction_none_allocatable": 50,
         "property_tax": 7,
         "weg_reserve": 83,
         "notes": ""
-      },
-      "acquisition_costs": {
-        "agent": 3.75,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -294,15 +215,6 @@
         "parking_price": 0,
         "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
       },
-      "credit": {
-        "initial_volume": 20000,
-        "interest": 4.3,
-        "redemption": 3.0
-      },
-      "reserves": {
-        "per_square_meter": 10,
-        "percent_of_rent": 4
-      },
       "running_costs": {
         "cottage_deduction_allocatable": 102,
         "cottage_deduction_none_allocatable": 41,
@@ -311,19 +223,7 @@
         "notes": "weg_reserve unknown so far"
       },
       "acquisition_costs": {
-        "agent": 3.75,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5,
         "notes": "unknown so far"
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -338,15 +238,6 @@
         "parking_price": 0,
         "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
       },
-      "credit": {
-        "initial_volume": 100000,
-        "interest": 4.3,
-        "redemption": 3.0
-      },
-      "reserves": {
-        "per_square_meter": 10,
-        "percent_of_rent": 4
-      },
       "running_costs": {
         "cottage_deduction_allocatable": 102,
         "cottage_deduction_none_allocatable": 41,
@@ -355,19 +246,7 @@
         "notes": "weg_reserve unknown so far"
       },
       "acquisition_costs": {
-        "agent": 3.75,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5,
         "notes": "unknown so far"
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -382,15 +261,6 @@
         "parking_price": 0,
         "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
       },
-      "credit": {
-        "initial_volume": 84000,
-        "interest": 4.3,
-        "redemption": 3.0
-      },
-      "reserves": {
-        "per_square_meter": 10,
-        "percent_of_rent": 4
-      },
       "running_costs": {
         "cottage_deduction_allocatable": 102,
         "cottage_deduction_none_allocatable": 41,
@@ -399,19 +269,7 @@
         "notes": "weg_reserve unknown so far"
       },
       "acquisition_costs": {
-        "agent": 3.75,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5,
         "notes": "unknown so far"
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     },
     {
@@ -426,15 +284,6 @@
         "parking_price": 0,
         "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
       },
-      "credit": {
-        "initial_volume": 60000,
-        "interest": 4.3,
-        "redemption": 3.0
-      },
-      "reserves": {
-        "per_square_meter": 10,
-        "percent_of_rent": 4
-      },
       "running_costs": {
         "cottage_deduction_allocatable": 102,
         "cottage_deduction_none_allocatable": 41,
@@ -443,19 +292,7 @@
         "notes": "weg_reserve unknown so far"
       },
       "acquisition_costs": {
-        "agent": 3.75,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5,
         "notes": "unknown so far"
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
       }
     }
   ]

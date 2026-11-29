@@ -14,8 +14,35 @@ def compound_interest(start_value, rate, iterations):
     return start_value * pow((1 + rate / 100), iterations)
 
 
+class AcquisitionCosts:
+    def __init__(self, purchase_price, agent, notary, land_registry, property_transfer_tax):
+        self.purchase_price = purchase_price
+        self.agent_percent = agent # markler
+        self.notary_percent = notary # notar
+        self.land_registry_percent = land_registry # grundbuch eintrag
+        self.property_transfer_tax_percent = property_transfer_tax # grunderwerbssteuer
+        self.agent_abs = self.purchase_price * self.agent_percent / 100
+        self.notary_abs = self.purchase_price *  self.notary_percent / 100
+        self.land_registry_abs = self.purchase_price * self.land_registry_percent / 100
+        self.property_transfer_tax_abs = self.purchase_price * self.property_transfer_tax_percent / 100
+
+    @classmethod
+    def from_config(cls, cfg, purchase_price):
+        return cls(
+            purchase_price,
+            cfg["agent"],
+            cfg["notary"],
+            cfg["land_registry"],
+            cfg["property_transfer_tax"]
+        )
+
+    def get_total_acquisition_costs(self):
+        return self.purchase_price + self.agent_abs + self.notary_abs + self.land_registry_abs + self.property_transfer_tax_abs
+
+
 class Credit:
-    def __init__(self, initial_volume, interest, redemption, unscheduled_redemption_period, unscheduled_redemption_amount, date=datetime.datetime.now()):
+    def __init__(self, initial_volume, interest, redemption, unscheduled_redemption_period,
+                 unscheduled_redemption_amount, date=datetime.datetime.now()):
         self.volume = initial_volume
         self.interest_rate = interest
         self.redemption_rate = redemption
@@ -29,10 +56,10 @@ class Credit:
             cnt += 1
         self.end_date = date_in_years(cnt)
 
-
     @classmethod
-    def from_config(cls, cfg, assumption, date):
-        return cls(cfg["initial_volume"], cfg["interest"], cfg["redemption"], assumption["unscheduled_redemption"]["period"], assumption["unscheduled_redemption"]["amount"], date)
+    def from_config(cls, cfg, acquisition_costs: AcquisitionCosts, assumption, date):
+        initial_volume = (1 - cfg["equity_rate"] / 100) * acquisition_costs.get_total_acquisition_costs()
+        return cls(initial_volume, cfg["interest"], cfg["redemption"], assumption["unscheduled_redemption"]["period"], assumption["unscheduled_redemption"]["amount"], date)
 
     def calc_rate(self):
         self.annual_credit_rate = (self.volume * (self.interest_rate + self.redemption_rate) / 100)
@@ -62,36 +89,10 @@ class Credit:
     def interest(self, date):
         interest = self.rest_volume(date) * self.interest_rate / 100
         return 0 if interest < 0 else interest
-    
+
     def serialize_stats(self, date_in=None):
         date = date_in if date_in else self.start_date
-        return f"\nCredit stats for year {date}:\nRest volume: {self.rest_volume(date)}\nAnnual redemption: {self.redemption(date)}\nMonthly redemption: {self.redemption(date)/12}\nAnnual interest: {self.interest(date)}\nMonthly interest: {self.interest(date)/12}\n"
-
-
-class AcquisitionCosts:
-    def __init__(self, purchase_price, agent, notary, land_registry, property_transfer_tax):
-        self.purchase_price = purchase_price
-        self.agent_percent = agent # markler
-        self.notary_percent = notary # notar
-        self.land_registry_percent = land_registry # grundbuch eintrag
-        self.property_transfer_tax_percent = property_transfer_tax # grunderwerbssteuer
-        self.agent_abs = self.purchase_price * self.agent_percent / 100
-        self.notary_abs = self.purchase_price *  self.notary_percent / 100
-        self.land_registry_abs = self.purchase_price * self.land_registry_percent / 100
-        self.property_transfer_tax_abs = self.purchase_price * self.property_transfer_tax_percent / 100
-
-    @classmethod
-    def from_config(cls, cfg, purchase_price):
-        return cls(
-            purchase_price,
-            cfg["agent"],
-            cfg["notary"],
-            cfg["land_registry"],
-            cfg["property_transfer_tax"]
-        )
-
-    def get_total_acquisition_costs(self):
-        return self.purchase_price + self.agent_abs + self.notary_abs + self.land_registry_abs + self.property_transfer_tax_abs
+        return f"\nCredit stats for year {date}:\nRest volume: {self.rest_volume(date)}\nAnnual redemption: {self.redemption(date)}\nMonthly redemption: {self.redemption(date) / 12}\nAnnual interest: {self.interest(date)}\nMonthly interest: {self.interest(date) / 12}\n"
 
 
 class RealEstate:
@@ -332,11 +333,11 @@ class InvestmentPrediction:
         now = datetime.datetime.now()
 
         self.real_estate = RealEstate.from_config(config["real_estate"], scenario, now)
-        self.credit = Credit.from_config(config["credit"], assumptions, now)
         self.acquisition_costs = AcquisitionCosts.from_config(
             config["acquisition_costs"],
             self.real_estate.purchase_price
         )
+        self.credit = Credit.from_config(config["credit"], self.acquisition_costs, assumptions, now)
         self.reserves = Reserves.from_config(config["reserves"], self.real_estate)
         self.running_costs = RunningCosts.from_config(config["running_costs"], self.real_estate)
         self.deprecations = Deprecations.from_config(config["deprecations"], self.acquisition_costs, now)
@@ -528,6 +529,23 @@ def show_break_even_tables(investment_instances: list[CornerCasePrediction]):
     table.scale(1, 2)
     ax.set_title("Meta data:", fontweight='bold')
 
+def merge_defaults(defaults, investment):
+    result = defaults.copy()
+
+    for key, value in defaults.items():
+        if key in investment:
+            if isinstance(value, dict) and isinstance(investment[key], dict):
+                result[key] = merge_defaults(value, investment[key])
+            else:
+                result[key] = investment[key]
+
+    # Preserve investment-specific keys that don't exist in defaults
+    for key, value in investment.items():
+        if key not in defaults:
+            result[key] = value
+
+    return result
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("config")
@@ -537,11 +555,21 @@ def main():
     with open(args.config, "r", encoding="utf-8") as f:
         config = json.load(f)
 
-    scenarios = config["assumptions"]["scenarios"]
+    defaults = config["defaults"]
+    scenarios = defaults["assumptions"]["scenarios"]
+
+    # Parse the investment configurations and apply default values for missing parameters so the resulting investment instances are complete and can be evaluated without errors.
+    investment_configurations = []
+    for single_config in config["investments"]:
+        investment_configurations.append(merge_defaults(defaults,single_config))
+
+    with open("C:/GitRepos/ImmoKauf/unfolded_realestate.json", "x+", encoding="utf-8") as f:
+        merged_investments = {"investments": investment_configurations}
+        json.dump(merged_investments, f, indent=4)
 
     investment_instances =[]
-    for investment_cfg in config["investments"]:
-        investment_instances.append(CornerCasePrediction(config["timeframe"], config["observation_timeframe"], investment_cfg, config["assumptions"], scenarios))
+    for investment_cfg in investment_configurations:
+        investment_instances.append(CornerCasePrediction(config["timeframe"], config["observation_timeframe"], investment_cfg, investment_cfg["assumptions"], scenarios))
 
     for investment in investment_instances:
         investment.plot()
