@@ -556,7 +556,6 @@ def main():
         config = json.load(f)
 
     defaults = config["defaults"]
-    scenarios = defaults["assumptions"]["scenarios"]
 
     # Parse the investment configurations and apply default values for missing parameters so the resulting investment instances are complete and can be evaluated without errors.
     investment_configurations = []
@@ -565,7 +564,7 @@ def main():
 
     investment_instances =[]
     for investment_cfg in investment_configurations:
-        investment_instances.append(CornerCasePrediction(config["timeframe"], config["observation_timeframe"], investment_cfg, investment_cfg["assumptions"], scenarios))
+        investment_instances.append(CornerCasePrediction(config["timeframe"], config["observation_timeframe"], investment_cfg, investment_cfg["assumptions"], investment_cfg["assumptions"]["scenarios"]))
 
     for investment in investment_instances:
         investment.plot()

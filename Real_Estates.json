@@ -205,7 +205,7 @@
     },
     {
       "real_estate": {
-        "name": "Univiertel Augsburg - 80%",
+        "name": "Univiertel Augsburg",
         "address": "Josef-Priller-Straße 21",
         "price": 120000,
         "living_space": 21,
@@ -228,7 +228,7 @@
     },
     {
       "real_estate": {
-        "name": "Univiertel Augsburg - 20%",
+        "name": "Univiertel Augsburg - less expected_rate",
         "address": "Josef-Priller-Straße 21",
         "price": 120000,
         "living_space": 21,
@@ -247,52 +247,29 @@
       },
       "acquisition_costs": {
         "notes": "unknown so far"
-      }
-    },
-    {
-      "real_estate": {
-        "name": "Univiertel Augsburg - 30%",
-        "address": "Josef-Priller-Straße 21",
-        "price": 120000,
-        "living_space": 21,
-        "cold_rent": 360,
-        "warm_rent": 480,
-        "parking": 1,
-        "parking_price": 0,
-        "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
       },
-      "running_costs": {
-        "cottage_deduction_allocatable": 102,
-        "cottage_deduction_none_allocatable": 41,
-        "property_tax": 7,
-        "weg_reserve": 0,
-        "notes": "weg_reserve unknown so far"
-      },
-      "acquisition_costs": {
-        "notes": "unknown so far"
-      }
-    },
-    {
-      "real_estate": {
-        "name": "Univiertel Augsburg - 50%",
-        "address": "Josef-Priller-Straße 21",
-        "price": 120000,
-        "living_space": 21,
-        "cold_rent": 360,
-        "warm_rent": 480,
-        "parking": 1,
-        "parking_price": 0,
-        "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
-      },
-      "running_costs": {
-        "cottage_deduction_allocatable": 102,
-        "cottage_deduction_none_allocatable": 41,
-        "property_tax": 7,
-        "weg_reserve": 0,
-        "notes": "weg_reserve unknown so far"
-      },
-      "acquisition_costs": {
-        "notes": "unknown so far"
+      "assumptions": {
+        "scenarios": {
+          "worst": {
+            "cost_rate": 6.9,
+            "rent_increase": 4.0,
+            "expected_rate": 2.0
+          },
+          "expected": {
+            "cost_rate": 2.2,
+            "rent_increase": 2.2,
+            "expected_rate": 3.0
+          },
+          "best": {
+            "cost_rate": 2.0,
+            "rent_increase": 3.0,
+            "expected_rate": 5.0
+          }
+        },
+        "unscheduled_redemption": {
+          "period": 10,
+          "amount": 0
+        }
       }
     }
   ]
