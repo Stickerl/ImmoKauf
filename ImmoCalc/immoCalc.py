@@ -557,6 +557,8 @@ def main():
 
     defaults = config["defaults"]
 
+    # todo: Startkapital nach kauf zur Tabelle hinzufügen = Differenz aus kaufpreis und eigenkapital
+    # todo: Nötiges Eigenkapital in tabelle anzeigen
     # Parse the investment configurations and apply default values for missing parameters so the resulting investment instances are complete and can be evaluated without errors.
     investment_configurations = []
     for single_config in config["investments"]:
