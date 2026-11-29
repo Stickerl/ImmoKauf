@@ -1,6 +1,6 @@
 {
   "timeframe":50,
-  "observation_timeframe":20,
+  "observation_timeframe":40,
   "assumptions": {
     "scenarios": {
       "worst": {
@@ -284,7 +284,7 @@
     },
     {
       "real_estate": {
-        "name": "Univiertel Augsburg",
+        "name": "Univiertel Augsburg - 80%",
         "address": "Josef-Priller-Straße 21",
         "price": 120000,
         "living_space": 21,
@@ -314,7 +314,140 @@
         "agent": 3.75,
         "notary": 1.5,
         "land_registry": 0.5,
-        "property_transfer_tax": 3.5
+        "property_transfer_tax": 3.5,
+        "notes": "unknown so far"
+      },
+      "deprecations": {
+        "afa_rate": 2.5,
+        "afa_percent": 75,
+        "time_frame": 40
+      },
+      "cashflow": {
+        "tax_rate": 42
+      }
+    },
+    {
+      "real_estate": {
+        "name": "Univiertel Augsburg - 20%",
+        "address": "Josef-Priller-Straße 21",
+        "price": 120000,
+        "living_space": 21,
+        "cold_rent": 360,
+        "warm_rent": 480,
+        "parking": 1,
+        "parking_price": 0,
+        "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
+      },
+      "credit": {
+        "initial_volume": 100000,
+        "interest": 4.3,
+        "redemption": 3.0
+      },
+      "reserves": {
+        "per_square_meter": 10,
+        "percent_of_rent": 4
+      },
+      "running_costs": {
+        "cottage_deduction_allocatable": 102,
+        "cottage_deduction_none_allocatable": 41,
+        "property_tax": 7,
+        "weg_reserve": 0,
+        "notes": "weg_reserve unknown so far"
+      },
+      "acquisition_costs": {
+        "agent": 3.75,
+        "notary": 1.5,
+        "land_registry": 0.5,
+        "property_transfer_tax": 3.5,
+        "notes": "unknown so far"
+      },
+      "deprecations": {
+        "afa_rate": 2.5,
+        "afa_percent": 75,
+        "time_frame": 40
+      },
+      "cashflow": {
+        "tax_rate": 42
+      }
+    },
+    {
+      "real_estate": {
+        "name": "Univiertel Augsburg - 30%",
+        "address": "Josef-Priller-Straße 21",
+        "price": 120000,
+        "living_space": 21,
+        "cold_rent": 360,
+        "warm_rent": 480,
+        "parking": 1,
+        "parking_price": 0,
+        "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
+      },
+      "credit": {
+        "initial_volume": 84000,
+        "interest": 4.3,
+        "redemption": 3.0
+      },
+      "reserves": {
+        "per_square_meter": 10,
+        "percent_of_rent": 4
+      },
+      "running_costs": {
+        "cottage_deduction_allocatable": 102,
+        "cottage_deduction_none_allocatable": 41,
+        "property_tax": 7,
+        "weg_reserve": 0,
+        "notes": "weg_reserve unknown so far"
+      },
+      "acquisition_costs": {
+        "agent": 3.75,
+        "notary": 1.5,
+        "land_registry": 0.5,
+        "property_transfer_tax": 3.5,
+        "notes": "unknown so far"
+      },
+      "deprecations": {
+        "afa_rate": 2.5,
+        "afa_percent": 75,
+        "time_frame": 40
+      },
+      "cashflow": {
+        "tax_rate": 42
+      }
+    },
+    {
+      "real_estate": {
+        "name": "Univiertel Augsburg - 50%",
+        "address": "Josef-Priller-Straße 21",
+        "price": 120000,
+        "living_space": 21,
+        "cold_rent": 360,
+        "warm_rent": 480,
+        "parking": 1,
+        "parking_price": 0,
+        "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
+      },
+      "credit": {
+        "initial_volume": 60000,
+        "interest": 4.3,
+        "redemption": 3.0
+      },
+      "reserves": {
+        "per_square_meter": 10,
+        "percent_of_rent": 4
+      },
+      "running_costs": {
+        "cottage_deduction_allocatable": 102,
+        "cottage_deduction_none_allocatable": 41,
+        "property_tax": 7,
+        "weg_reserve": 0,
+        "notes": "weg_reserve unknown so far"
+      },
+      "acquisition_costs": {
+        "agent": 3.75,
+        "notary": 1.5,
+        "land_registry": 0.5,
+        "property_transfer_tax": 3.5,
+        "notes": "unknown so far"
       },
       "deprecations": {
         "afa_rate": 2.5,
