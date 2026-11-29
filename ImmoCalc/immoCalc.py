@@ -563,10 +563,6 @@ def main():
     for single_config in config["investments"]:
         investment_configurations.append(merge_defaults(defaults,single_config))
 
-    with open("C:/GitRepos/ImmoKauf/unfolded_realestate.json", "x+", encoding="utf-8") as f:
-        merged_investments = {"investments": investment_configurations}
-        json.dump(merged_investments, f, indent=4)
-
     investment_instances =[]
     for investment_cfg in investment_configurations:
         investment_instances.append(CornerCasePrediction(config["timeframe"], config["observation_timeframe"], investment_cfg, investment_cfg["assumptions"], scenarios))
