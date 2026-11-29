@@ -48,56 +48,13 @@
       },
       "running_costs": {
         "cottage_deduction_allocatable": 131,
-        "cottage_deduction_none_allocatable": 167,
+        "cottage_deduction_none_allocatable": 139,
         "property_tax": 7,
         "weg_reserve": 28,
         "notes": ""
       },
       "acquisition_costs": {
         "agent": 3.57,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
-      }
-    },
-    {
-      "real_estate": {
-        "name": "Immo Welt: 26G9THKWGDT6",
-        "address": "Kissing",
-        "price": 299000,
-        "living_space": 82.6,
-        "cold_rent": 990,
-        "warm_rent": 1237.5,
-        "parking": 0,
-        "parking_price": 0,
-        "notes": "warm rent estimated, https://www.immo-space.com/ff/immobilien/immospace--lichtdurchflutete-renovierte-3-zkb-mit-grossem-wohnbereich-und-tageslichtbad-/estates/61af30f6-977a-40bf-9e9e-d130084ea2f4/"
-      },
-      "credit": {
-        "initial_volume": 199000,
-        "interest": 3.8,
-        "redemption": 2.5
-      },
-      "reserves": {
-        "per_square_meter": 12,
-        "percent_of_rent": 4
-      },
-      "running_costs": {
-        "cottage_deduction_allocatable": 269.5,
-        "cottage_deduction_none_allocatable": 377.9,
-        "property_tax": 15.8,
-        "weg_reserve": 63.4,
-        "notes": "unknown so far, just estimated"
-      },
-      "acquisition_costs": {
-        "agent": 2.5,
         "notary": 1.5,
         "land_registry": 0.5,
         "property_transfer_tax": 3.5
@@ -134,7 +91,7 @@
       },
       "running_costs": {
         "cottage_deduction_allocatable": 298.98,
-        "cottage_deduction_none_allocatable": 98,
+        "cottage_deduction_none_allocatable": 46.83,
         "property_tax": 12.83,
         "weg_reserve": 51.17,
         "notes": ""
@@ -327,18 +284,18 @@
     },
     {
       "real_estate": {
-        "name": "Friedberg Immo-Love",
-        "address": "Bozenerstraße 80",
-        "price": 279000,
-        "living_space": 54,
-        "cold_rent": 755,
-        "warm_rent": 1005,
+        "name": "Univiertel Augsburg",
+        "address": "Josef-Priller-Straße 21",
+        "price": 120000,
+        "living_space": 21,
+        "cold_rent": 360,
+        "warm_rent": 480,
         "parking": 1,
         "parking_price": 0,
-        "notes": "rent estimated 12.79€ per qm (691) + parking (65€)"
+        "notes": "rent estimated 14.29€ per qm + parking 60, rent 3 years ago 285€"
       },
       "credit": {
-        "initial_volume": 179000,
+        "initial_volume": 20000,
         "interest": 4.3,
         "redemption": 3.0
       },
@@ -347,54 +304,11 @@
         "percent_of_rent": 4
       },
       "running_costs": {
-        "cottage_deduction_allocatable": 167,
-        "cottage_deduction_none_allocatable": 206,
+        "cottage_deduction_allocatable": 102,
+        "cottage_deduction_none_allocatable": 41,
         "property_tax": 7,
-        "weg_reserve": 53,
-        "notes": ""
-      },
-      "acquisition_costs": {
-        "agent": 3.75,
-        "notary": 1.5,
-        "land_registry": 0.5,
-        "property_transfer_tax": 3.5
-      },
-      "deprecations": {
-        "afa_rate": 2.5,
-        "afa_percent": 75,
-        "time_frame": 40
-      },
-      "cashflow": {
-        "tax_rate": 42
-      }
-    },
-    {
-      "real_estate": {
-        "name": "Friedberg Immo-Love - Lower Price",
-        "address": "Bozenerstraße 80",
-        "price": 223200,
-        "living_space": 54,
-        "cold_rent": 755,
-        "warm_rent": 1005,
-        "parking": 1,
-        "parking_price": 0,
-        "notes": "rent estimated 12.79€ per qm (691) + parking (65€)"
-      },
-      "credit": {
-        "initial_volume": 123200,
-        "interest": 4.3,
-        "redemption": 3.0
-      },
-      "reserves": {
-        "per_square_meter": 10,
-        "percent_of_rent": 4
-      },
-      "running_costs": {
-        "cottage_deduction_allocatable": 167,
-        "cottage_deduction_none_allocatable": 206,
-        "property_tax": 7,
-        "weg_reserve": 53,
-        "notes": ""
+        "weg_reserve": 0,
+        "notes": "weg_reserve unknown so far"
       },
       "acquisition_costs": {
         "agent": 3.75,

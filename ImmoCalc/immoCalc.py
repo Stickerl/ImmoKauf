@@ -217,7 +217,7 @@ class Reserves:
 class RunningCosts:
     def __init__(self, cottage_deduction_allocatable, cottage_deduction_none_allocatable, property_tax, weg_reserve, real_estate: RealEstate):
         self.cottage_deduction_allocatable = cottage_deduction_allocatable # Hausgeld umlagefähig
-        self.cottage_deduction_none_allocatable = cottage_deduction_none_allocatable # Hausgeld nicht umlagefähig
+        self.cottage_deduction_none_allocatable = cottage_deduction_none_allocatable + weg_reserve # Hausgeld nicht umlagefähig, soll im json getrennt angegeben werden, muss es aber nicht, wenn weg_reserve unbekannt ist
         self.property_tax = property_tax # Grundsteuer
         self.weg_reserve = weg_reserve
         self.real_estate  = real_estate
