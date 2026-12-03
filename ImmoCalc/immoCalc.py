@@ -556,47 +556,6 @@ def show_break_even_tables(investment_instances: list[CornerCasePrediction]):
 
     window.mainloop()
 
-    # Create figure with subplots (1 row per scenario, table per subplot)
-    longest_key = max(len(key) for key in table_data['column names'])
-    column_cnt = len(table_data['column names'])
-    font_size = 8 #ToDo: Doesn't really work as expected
-    #ToDo: rework the plot size as it currently does not make sense at all
-    fig = plt.figure(constrained_layout=True, figsize=(column_cnt*longest_key/font_size, 2*(3+len(table_data['scenarios']))))
-    spec = gridspec.GridSpec(ncols=1, nrows=len(table_data['column names']), figure=fig)
-
-    for i, scenario_name in enumerate(table_data['scenarios']):
-        scenario = table_data['scenarios'][scenario_name]
-        ax = fig.add_subplot(spec[i, 0])
-        ax.axis('off')  # hide axes
-        row_labels = [row_label for row_label in scenario]
-        row_data = [scenario[metric] for metric in row_labels]
-
-        # Build table with metrics as rows, investments as columns
-        table = ax.table(cellText=row_data,
-                         rowLabels=row_labels,
-                         colLabels=table_data['column names'],
-                         loc='center')
-        table.auto_set_font_size(False)
-        table.set_fontsize(10)
-        table.scale(1, 2)
-        ax.set_title(f"Break-even statistics: {scenario_name}", fontweight='bold')
-
-    ax = fig.add_subplot(spec[len(table_data['scenarios']), 0])
-    ax.axis('off')
-    # get the names of meta data and build a matrix in order to be abel to visualize it as matrix
-    metric_names = [inv for inv in meta_data['data'][0]]
-    meta_data_matrix = []
-    for inv in meta_data['data']:
-        meta_data_matrix.append([inv[metric] for metric in metric_names])
-    table = ax.table(cellText= numpy.transpose(meta_data_matrix),
-                     rowLabels=metric_names,
-                     colLabels=meta_data['names'],
-                     loc='center')
-    table.auto_set_font_size(False)
-    table.set_fontsize(10)
-    table.scale(1, 2)
-    ax.set_title("Meta data:", fontweight='bold')
-
 def merge_defaults(defaults, investment):
     result = defaults.copy()
 
@@ -637,8 +596,9 @@ def main():
     for investment in investment_instances:
         investment.plot()
 
+    plt.show(block=False)
     show_break_even_tables(investment_instances)
-    plt.show()
+
 
 
 if __name__ == "__main__":
