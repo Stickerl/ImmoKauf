@@ -1,9 +1,12 @@
+import array
 import datetime
 import json
 import argparse
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import numpy as numpy
+import tkinter as tk
+from tkinter import ttk, font
 
 
 def date_in_years(years, date=datetime.datetime.now()):
@@ -302,7 +305,6 @@ class Cashflow:
     def serialize_stats(self, date):
         return f"\nCashflow in year {date.year} is:\nOperative: {self.operative_cash_flow(date)}\nTaxed cash flow: {self.taxed_cash_flow(date)}\nTaxes: {self.taxes(date)}\nPost taxes: {self.post_tax_cash_flow(date)}\nAccumulated cash flow: {self.accumulated_cashflow(self.real_estate.purchase_date, date)}\n"
 
- #ToDo: calculation of retuns
 class Returns:
     def __init__(self, acquisition_cost: AcquisitionCosts, real_estate: RealEstate, cash_flow: Cashflow, credit: Credit, ):
         self.acquisition_cost = acquisition_cost
@@ -377,7 +379,14 @@ class InvestmentPrediction:
         ax1.plot(years, cashflows, label=f"Cashflow ({label})")
         ax1.plot(years, acc_cashflow, label=f"Accumulated cashflow ({label})")
         ax2.plot(years, capital_growth, linestyle="--", label=f"Capital Growth ({label})")
-        return dict([["Cashflow" , self.cashflow_break_even], ["Acc Cashflow", self.acc_cashflow_break_even], ["Capital", self.capital_break_even], [f"Yield capital {observation_date.year} ", round(self.obs_capital, 2)], ["Yield cashflow", round(self.obs_acc_cashflow, 2)]])
+        required_equity = self.acquisition_costs.get_total_acquisition_costs() - self.credit.volume
+        return dict([["Cashflow" , self.cashflow_break_even],
+                     ["Acc Cashflow", self.acc_cashflow_break_even],
+                     ["Capital", self.capital_break_even],
+                     [f"Yield capital {observation_date.year} ", round(self.obs_capital, 2)],
+                     ["Yield cashflow", round(self.obs_acc_cashflow, 2)],
+                     ["Initial Capital", self.acquisition_costs.get_total_acquisition_costs() - required_equity],
+                     ["Required equity", required_equity]])
 
     def cashflow_prediction(self, end_date=None):
         start_date = self.real_estate.purchase_date
@@ -488,6 +497,29 @@ def show_break_even_tables(investment_instances: list[CornerCasePrediction]):
                 table_data['scenarios'][scenario_name].setdefault(metric_name,[])
                 table_data['scenarios'][scenario_name][metric_name].append(serialize_metric(stats[scenario_name][metric_name]))
 
+    # create the window first
+    window = tk.Tk()
+    window.title("Investment Break Even Analysis")
+
+    # Create a table and find the longest column name for column width adjustment
+    table = ttk.Treeview(window, columns=table_data['column names'])
+    column_size = 0
+    for heading in table_data['column names']:
+        table.heading(heading, text = heading)
+        if column_size < font.Font().measure(heading):
+            column_size = font.Font().measure(heading)
+
+    # adjust column width
+    for heading in table_data['column names']:
+        table.column(heading,width=column_size, anchor="e")
+
+    # place data in the table
+    for i, [line_name, value] in enumerate(list(table_data['scenarios']['worst case'].items())):
+        table.insert(parent='', text=line_name, index=i, values= value)
+    table.pack()
+
+    window.mainloop()
+
     # Create figure with subplots (1 row per scenario, table per subplot)
     longest_key = max(len(key) for key in table_data['column names'])
     column_cnt = len(table_data['column names'])
@@ -557,8 +589,6 @@ def main():
 
     defaults = config["defaults"]
 
-    # todo: Startkapital nach kauf zur Tabelle hinzufügen = Differenz aus kaufpreis und eigenkapital
-    # todo: Nötiges Eigenkapital in tabelle anzeigen
     # Parse the investment configurations and apply default values for missing parameters so the resulting investment instances are complete and can be evaluated without errors.
     investment_configurations = []
     for single_config in config["investments"]:
