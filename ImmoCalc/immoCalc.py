@@ -379,13 +379,13 @@ class InvestmentPrediction:
         ax1.plot(years, cashflows, label=f"Cashflow ({label})")
         ax1.plot(years, acc_cashflow, label=f"Accumulated cashflow ({label})")
         ax2.plot(years, capital_growth, linestyle="--", label=f"Capital Growth ({label})")
-        required_equity = self.acquisition_costs.get_total_acquisition_costs() - self.credit.volume
+        required_equity = round(self.acquisition_costs.get_total_acquisition_costs() - self.credit.volume, 0)
         return dict([["Cashflow" , self.cashflow_break_even],
                      ["Acc Cashflow", self.acc_cashflow_break_even],
                      ["Capital", self.capital_break_even],
                      [f"Yield capital {observation_date.year} ", round(self.obs_capital, 2)],
                      ["Yield cashflow", round(self.obs_acc_cashflow, 2)],
-                     ["Initial Capital", self.acquisition_costs.get_total_acquisition_costs() - required_equity],
+                     ["Initial Capital", round(required_equity - self.acquisition_costs.get_total_acquisition_costs(), 0)], #ToDo: check if this is correct
                      ["Required equity", required_equity]])
 
     def cashflow_prediction(self, end_date=None):
@@ -475,6 +475,12 @@ class CornerCasePrediction:
     def get_evaluation_meta_data(self):
         return dict([["Purchase price", self.expected.real_estate.purchase_price], ["Acquisition cost", self.expected.acquisition_costs.get_total_acquisition_costs()],["Price factor", self.expected.purchase_price_factor], ["Price per qm", round(self.expected.real_estate.purchase_price/self.expected.real_estate.living_space,2)], ["Address", self.address]])
 
+def apply_table_style(table):
+    table.tag_configure('oddrow', background='#E8E8E8')
+    table.tag_configure('evenrow', background='#FFFFFF')
+
+    for i, item in enumerate(table.get_children()):
+        table.item(item, tags=('evenrow' if i % 2 == 0 else 'oddrow',))
 
 def show_break_even_tables(investment_instances: list[CornerCasePrediction]):
     # Collect scenario names
@@ -501,21 +507,51 @@ def show_break_even_tables(investment_instances: list[CornerCasePrediction]):
     window = tk.Tk()
     window.title("Investment Break Even Analysis")
 
-    # Create a table and find the longest column name for column width adjustment
-    table = ttk.Treeview(window, columns=table_data['column names'])
-    column_size = 0
-    for heading in table_data['column names']:
-        table.heading(heading, text = heading)
-        if column_size < font.Font().measure(heading):
-            column_size = font.Font().measure(heading)
+    # Find the longest column name for column width adjustment
+    column_size = max(font.Font().measure(heading) for heading in table_data['column names'])
 
-    # adjust column width
-    for heading in table_data['column names']:
-        table.column(heading,width=column_size, anchor="e")
+    # Create a frame for each scenario
+    for scenario_name, scenario_data in table_data['scenarios'].items():
+        # Frame for scenario
+        frame = ttk.Frame(window)
+        frame.pack(fill="x", padx=10, pady=10)
 
-    # place data in the table
-    for i, [line_name, value] in enumerate(list(table_data['scenarios']['worst case'].items())):
-        table.insert(parent='', text=line_name, index=i, values= value)
+        # Scenario name centered above the table
+        label = ttk.Label(frame, text=scenario_name, anchor="center")
+        label.pack(fill="x", pady=(0, 5))
+
+        # Create table
+        table = ttk.Treeview(frame, columns=table_data['column names'], show="tree headings")
+
+        # Configure columns
+        for heading in table_data['column names']:
+            table.heading(heading, text=heading)
+            table.column(heading, width=column_size, anchor="e")
+
+        # Populate table
+        for i, (line_name, value) in enumerate(scenario_data.items()):
+            table.insert(parent='', text=line_name, index=i, values=value )
+        apply_table_style(table)
+        table.pack()
+
+    # Frame for meta data table
+    frame = ttk.Frame(window)
+    frame.pack(fill="x", padx=10, pady=10)
+
+    # Create table
+    columns = meta_data['names']
+    table = ttk.Treeview(frame, columns=columns, show="tree headings")
+
+    # Configure columns
+    for heading in columns:
+        table.heading(heading, text=heading)
+        table.column(heading, width=max(column_size, font.Font().measure(heading)), anchor="e")
+
+    # Populate table
+    for i, key in enumerate(meta_data['data'][0].keys()):
+        values = [entry[key] for entry in meta_data['data']]
+        table.insert(parent='', text=key, index=i, values=values)
+    apply_table_style(table)
     table.pack()
 
     window.mainloop()
